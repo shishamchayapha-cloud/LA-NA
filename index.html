@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ลานะ (La-Na) - ระบบลางานออนไลน์ บริษัท ชิแชม สแตนลี่ กรุ๊ป จำกัด</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700;800&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Boxicons for Premium Icons -->
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- Style Sheets -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="dark-mode">
+  <div class="app-container">
+    
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="logo-wrapper">
+        <i class='bx bx-leaf logo-icon'></i>
+        <div class="logo-text">
+          <span class="brand-name">ลานะ</span>
+          <span class="brand-sub">LA-NA SYSTEM</span>
+        </div>
+      </div>
+      
+      <nav class="nav-menu">
+        <a href="#dashboard" class="nav-item active" data-tab="dashboard">
+          <i class='bx bxs-dashboard nav-icon'></i>
+          <span class="nav-label">แดชบอร์ด</span>
+        </a>
+        <a href="#employee-portal" class="nav-item" data-tab="employee-portal">
+          <i class='bx bxs-user-badge nav-icon'></i>
+          <span class="nav-label">พอร์ทัลพนักงาน</span>
+        </a>
+        <a href="#line-simulator" class="nav-item" data-tab="line-simulator">
+          <i class='bx bxs-phone nav-icon'></i>
+          <span class="nav-label">LINE จำลอง</span>
+          <span class="badge" id="pending-badge">1</span>
+        </a>
+        <a href="#admin-settings" class="nav-item" data-tab="admin-settings">
+          <i class='bx bxs-cog nav-icon'></i>
+          <span class="nav-label">ตั้งค่าระบบ</span>
+        </a>
+      </nav>
+      
+      <div class="sidebar-footer">
+        <div class="company-mini-info">
+          <img src="logo.png" alt="SSG Logo" class="mini-logo">
+          <div class="mini-text">
+            <p class="company-name-th">ชิแชม สแตนลี่ กรุ๊ป</p>
+            <span class="company-tag">SSG GROUP</span>
+          </div>
+        </div>
+        
+        <div class="theme-toggle-wrapper">
+          <i class='bx bx-sun theme-icon'></i>
+          <div class="toggle-btn" id="theme-toggle">
+            <div class="toggle-circle"></div>
+          </div>
+          <i class='bx bx-moon theme-icon active'></i>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      
+      <!-- Top Bar Header -->
+      <header class="top-bar">
+        <div class="page-title-area">
+          <h1 id="page-title">สรุปภาพรวมระบบลา</h1>
+          <p class="date-display" id="current-date-txt">วันเสาร์ที่ 20 มิถุนายน 2026</p>
+        </div>
+        
+        <div class="top-bar-actions">
+          <div class="status-indicator">
+            <span class="indicator-dot online"></span>
+            <span class="indicator-text">Simulator Online</span>
+          </div>
+          
+          <div class="divider"></div>
+          
+          <div class="user-profile">
+            <div class="profile-avatar">HR</div>
+            <div class="profile-details">
+              <span class="profile-name">คุณนภาลักษณ์ วงศ์ดี</span>
+              <span class="profile-role">ผู้จัดการฝ่ายบุคคล</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Content Views (Tabs) -->
+      <div class="content-body">
+        
+        <!-- Tab 1: Dashboard -->
+        <section id="dashboard-tab" class="tab-panel active">
+          <!-- Stats Summary Grid -->
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-icon-box bg-primary-light">
+                <i class='bx bxs-group color-primary'></i>
+              </div>
+              <div class="stat-info">
+                <span class="stat-label">พนักงานทั้งหมด</span>
+                <h3 class="stat-value">30 คน</h3>
+                <span class="stat-sub">รหัส SSG001 - SSG030</span>
+              </div>
+            </div>
+            
+            <div class="stat-card">
+              <div class="stat-icon-box bg-warning-light">
+                <i class='bx bxs-time-five color-warning'></i>
+              </div>
+              <div class="stat-info">
+                <span class="stat-label">รออนุมัติวันนี้</span>
+                <h3 class="stat-value" id="dashboard-pending-count">1 รายการ</h3>
+                <span class="stat-sub">รอดำเนินการผ่าน LINE</span>
+              </div>
+            </div>
+            
+            <div class="stat-card" id="today-leave-card">
+              <div class="stat-icon-box bg-success-light">
+                <i class='bx bxs-calendar-check color-success'></i>
+              </div>
+              <div class="stat-info">
+                <span class="stat-label">ลาวันนี้ (20/06)</span>
+                <h3 class="stat-value" id="dashboard-active-count">1 คน</h3>
+                <span class="stat-sub" id="dashboard-active-sub">นายพัชศร (ลาป่วย)</span>
+              </div>
+            </div>
+            
+            <div class="stat-card">
+              <div class="stat-icon-box bg-info-light">
+                <i class='bx bxs-file-pdf color-info'></i>
+              </div>
+              <div class="stat-info">
+                <span class="stat-label">บันทึก PDF ลง Drive</span>
+                <h3 class="stat-value" id="dashboard-approved-count">2 ไฟล์</h3>
+                <span class="stat-sub">เอกสารอนุมัติสมบูรณ์</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Charts & Visuals Grid -->
+          <div class="dashboard-grid">
+            
+            <!-- Leave Distribution Chart -->
+            <div class="dashboard-card chart-card flex-2">
+              <div class="card-header">
+                <h3>สถิติและประเภทการลางานปี 2026</h3>
+                <span class="card-subtitle">จำแนกตามประเภทการลา</span>
+              </div>
+              <div class="card-body chart-wrapper">
+                <canvas id="leaveTypeChart"></canvas>
+              </div>
+            </div>
+            
+            <!-- Calendar Section -->
+            <div class="dashboard-card calendar-card flex-1">
+              <div class="card-header">
+                <h3>ปฏิทินการลางาน</h3>
+                <span class="card-subtitle" id="calendar-month-year">มิถุนายน 2026</span>
+              </div>
+              <div class="card-body">
+                <div class="calendar-grid-header">
+                  <span>อา</span><span>จ</span><span>อ</span><span>พ</span><span>พฤ</span><span>ศ</span><span>ส</span>
+                </div>
+                <div class="calendar-grid" id="calendar-days">
+                  <!-- Generated dynamically in JS -->
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Recent Activity & Request Table -->
+          <div class="dashboard-card table-card">
+            <div class="card-header">
+              <div class="header-left">
+                <h3>รายการยื่นลางานล่าสุด</h3>
+                <span class="card-subtitle">แสดงรายการขอลาและสถานะแบบ Real-time</span>
+              </div>
+              <div class="header-right">
+                <div class="search-box">
+                  <i class='bx bx-search search-icon'></i>
+                  <input type="text" placeholder="ค้นหาชื่อพนักงาน หรือประเภท..." id="dashboard-table-search">
+                </div>
+              </div>
+            </div>
+            <div class="card-body table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>รหัสใบลา</th>
+                    <th>พนักงาน</th>
+                    <th>แผนก</th>
+                    <th>ประเภทการลา</th>
+                    <th>ระยะเวลา</th>
+                    <th>วันลา</th>
+                    <th>สถานะ</th>
+                    <th>ใบอนุมัติ PDF</th>
+                  </tr>
+                </thead>
+                <tbody id="dashboard-leave-tbody">
+                  <!-- Generated dynamically in JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- Tab 2: Employee Portal -->
+        <section id="employee-portal-tab" class="tab-panel">
+          <div class="portal-grid">
+            
+            <!-- Left Side: Employee Selection & Balances -->
+            <div class="portal-left-col flex-1">
+              <div class="dashboard-card">
+                <div class="card-header">
+                  <h3>ข้อมูลพนักงานและวันลาคงเหลือ</h3>
+                  <p class="card-subtitle">ค้นหาและเลือกพนักงานเพื่อดูวันลาคงเหลือและยื่นลา</p>
+                </div>
+                <div class="card-body">
+                  <div class="form-group select-emp-group">
+                    <label for="employee-select"><i class='bx bx-user'></i> เลือกพนักงาน</label>
+                    <select id="employee-select" class="form-control select-searchable">
+                      <!-- 30 Employees filled by JS -->
+                    </select>
+                  </div>
+                  
+                  <div class="employee-profile-card" id="employee-profile-detail">
+                    <div class="emp-profile-header">
+                      <div class="emp-avatar" id="emp-avatar-display">SSG005</div>
+                      <div class="emp-meta">
+                        <h4 id="emp-name-display">นายพัชศร นิ่มนาง</h4>
+                        <p id="emp-role-display">วิศวกรฝ่ายผลิต (ฝ่ายการผลิต)</p>
+                      </div>
+                    </div>
+                    
+                    <div class="divider"></div>
+                    
+                    <h4 class="section-title">สิทธิ์วันลาคงเหลือสะสมประจำปี</h4>
+                    <div class="balances-container" id="balances-container">
+                      <!-- Balance bars generated by JS -->
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Side: Submit Leave Form -->
+            <div class="portal-right-col flex-1">
+              <div class="dashboard-card">
+                <div class="card-header">
+                  <h3>ยื่นขออนุมัติลางาน</h3>
+                  <p class="card-subtitle">กรอกรายละเอียดเพื่อส่งคำขออนุมัติไปยังไลน์ผู้จัดการ</p>
+                </div>
+                <div class="card-body">
+                  <form id="submit-leave-form">
+                    <div class="form-row">
+                      <div class="form-group flex-1">
+                        <label for="leave-type"><i class='bx bx-notepad'></i> ประเภทการลา</label>
+                        <select id="leave-type" class="form-control" required>
+                          <option value="sick">ลาป่วย (Sick Leave)</option>
+                          <option value="personal">ลากิจ (Personal Leave)</option>
+                          <option value="annual">ลาพักร้อน (Annual Leave)</option>
+                          <option value="maternity">ลาคลอด (Maternity Leave)</option>
+                          <option value="ordination">ลาบวช (Ordination Leave)</option>
+                        </select>
+                      </div>
+                      
+                      <div class="form-group flex-1">
+                        <label for="leave-mode"><i class='bx bx-time'></i> รูปแบบวันลา</label>
+                        <select id="leave-mode" class="form-control" required>
+                          <option value="full">เต็มวัน (Full Day)</option>
+                          <option value="half-morning">ครึ่งวันเช้า (Morning Half-Day)</option>
+                          <option value="half-afternoon">ครึ่งวันบ่าย (Afternoon Half-Day)</option>
+                        </select>
+                      </div>
+                    </div>
+
+                    <div class="form-row date-rows" id="date-range-inputs">
+                      <div class="form-group flex-1">
+                        <label for="start-date"><i class='bx bx-calendar'></i> ตั้งแต่วันที่</label>
+                        <input type="date" id="start-date" class="form-control" required>
+                      </div>
+                      
+                      <div class="form-group flex-1" id="end-date-group">
+                        <label for="end-date"><i class='bx bx-calendar'></i> ถึงวันที่</label>
+                        <input type="date" id="end-date" class="form-control" required>
+                      </div>
+                    </div>
+
+                    <div class="form-row time-rows">
+                      <div class="form-group flex-1">
+                        <label for="start-time"><i class='bx bx-time-five'></i> เวลาเริ่ม</label>
+                        <input type="time" id="start-time" class="form-control" value="08:00">
+                      </div>
+                      
+                      <div class="form-group flex-1">
+                        <label for="end-time"><i class='bx bx-time-five'></i> เวลาสิ้นสุด</label>
+                        <input type="time" id="end-time" class="form-control" value="17:00">
+                      </div>
+                    </div>
+                    
+                    <div class="duration-highlight" id="duration-badge-box">
+                      <i class='bx bx-info-circle'></i>
+                      <span id="calculated-duration-txt">คำนวณวันลา: 1 วัน</span>
+                    </div>
+
+                    <div class="form-group">
+                      <label for="leave-reason"><i class='bx bx-detail'></i> เหตุผลการลางาน</label>
+                      <textarea id="leave-reason" class="form-control textarea" placeholder="ระบุเหตุผล เช่น เป็นไข้หวัด, ติดต่อทำบัตรประชาชน..." rows="3" required></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-block" id="btn-submit-leave">
+                      <i class='bx bx-send'></i> ส่งใบลาไปยังระบบ LINE
+                    </button>
+                  </form>
+                </div>
+              </div>
+            </div>
+            
+          </div>
+          
+          <!-- Leave History Section -->
+          <div class="dashboard-card mt-24">
+            <div class="card-header">
+              <h3>ประวัติการลางานรายบุคคล</h3>
+              <p class="card-subtitle" id="employee-history-title">แสดงรายการประวัติของพนักงานที่ถูกเลือก</p>
+            </div>
+            <div class="card-body table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>รหัสใบลา</th>
+                    <th>ประเภทการลา</th>
+                    <th>ระยะเวลา</th>
+                    <th>วันลา</th>
+                    <th>เหตุผล</th>
+                    <th>สถานะ</th>
+                    <th>ผู้อนุมัติ</th>
+                    <th>ใบอนุมัติ PDF</th>
+                  </tr>
+                </thead>
+                <tbody id="employee-history-tbody">
+                  <!-- Filled dynamically in JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- Tab 3: LINE Simulator Sandbox -->
+        <section id="line-simulator-tab" class="tab-panel">
+          <div class="simulator-container">
+            
+            <!-- Left Info Panel -->
+            <div class="simulator-info flex-1">
+              <div class="dashboard-card h-full">
+                <div class="card-header">
+                  <h3>LINE Notification Sandbox</h3>
+                  <p class="card-subtitle">จำลองกระบวนการแจ้งลางานและการอนุมัติทันทีใน LINE</p>
+                </div>
+                <div class="card-body">
+                  <div class="features-list">
+                    <div class="feature-item">
+                      <div class="f-num">1</div>
+                      <div class="f-text">
+                        <h4>ส่งคำขอลางาน</h4>
+                        <p>พนักงานส่งคำขอจากหน้าพอร์ทัล หรือพิมพ์ส่งในห้องแชทจำลองทางขวาได้</p>
+                      </div>
+                    </div>
+                    
+                    <div class="feature-item">
+                      <div class="f-num">2</div>
+                      <div class="f-text">
+                        <h4>แจ้งเตือน Flex Message</h4>
+                        <p>คำขอลาจะถูกส่งในรูปแบบการ์ด Flex Message พร้อมระบุข้อมูลครบถ้วน</p>
+                      </div>
+                    </div>
+                    
+                    <div class="feature-item">
+                      <div class="f-num">3</div>
+                      <div class="f-text">
+                        <h4>อนุมัติ/ปฏิเสธทันที</h4>
+                        <p>หัวหน้างานสามารถกดปุ่ม <strong>"อนุมัติ"</strong> หรือ <strong>"ปฏิเสธ"</strong> บน Flex Message เพื่อตอบกลับได้ทันที</p>
+                      </div>
+                    </div>
+                    
+                    <div class="feature-item">
+                      <div class="f-num">4</div>
+                      <div class="f-text">
+                        <h4>บันทึก PDF และ Drive</h4>
+                        <p>เมื่ออนุมัติ ระบบจะรันการสร้างใบอนุมัติ PDF และจัดเก็บไปยัง Google Drive ของบริษัทอัตโนมัติพร้อมแจ้งกลับไปยังพนักงาน</p>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <div class="integration-notice mt-24">
+                    <h5><i class='bx bxl-line' style="color: #06C755;"></i> LINE Integration Mode</h5>
+                    <p>ระบบสามารถสลับเป็น <strong>"โหมดใช้งานจริง"</strong> ได้โดยระบุ Channel Access Token และ Webhook URL ในแท็บตั้งค่าระบบเพื่อลิ้งค์กับ LINE App จริงๆ ของคุณ</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Phone Mockup -->
+            <div class="simulator-device flex-1">
+              <div class="smartphone-mockup">
+                <div class="phone-screen">
+                  
+                  <!-- Phone Status Bar -->
+                  <div class="phone-header">
+                    <span class="phone-time">09:56</span>
+                    <div class="camera-notch"></div>
+                    <div class="phone-icons">
+                      <i class='bx bx-wifi'></i>
+                      <i class='bx bx-battery-five'></i>
+                    </div>
+                  </div>
+
+                  <!-- LINE App Header -->
+                  <div class="line-app-header">
+                    <i class='bx bx-chevron-left line-back-icon'></i>
+                    <div class="line-profile">
+                      <div class="line-avatar-wrapper">
+                        <i class='bx bx-leaf line-bot-avatar'></i>
+                      </div>
+                      <div class="line-bot-meta">
+                        <span class="line-bot-name">ลานะ (LA-NA)</span>
+                        <span class="line-bot-status">อุ่นใจทุกครั้งเมื่อลา</span>
+                      </div>
+                    </div>
+                    <div class="line-actions">
+                      <i class='bx bx-search'></i>
+                      <i class='bx bx-menu'></i>
+                    </div>
+                  </div>
+
+                  <!-- LINE Chat Messages Feed -->
+                  <div class="line-chat-feed" id="line-chat-messages">
+                    <!-- Default Bot Greeting -->
+                    <div class="line-msg-row bot">
+                      <div class="line-msg-avatar"><i class='bx bx-leaf'></i></div>
+                      <div class="line-msg-bubble-group">
+                        <div class="line-msg-bubble">
+                          สวัสดีค่ะ ยินดีต้อนรับสู่ระบบลางาน "ลานะ" 🍃
+                          <br><br>
+                          คุณสามารถส่งคำขอลางานผ่านหน้าระบบ หรือพิมพ์ รหัสพนักงาน (เช่น SSG005) เพื่อเช็คสิทธิ์วันลาคงเหลือได้เลยนะคะ
+                        </div>
+                        <span class="line-msg-time">09:43</span>
+                      </div>
+                    </div>
+                    
+                    <!-- Prepopulated User Message -->
+                    <div class="line-msg-row user">
+                      <div class="line-msg-bubble-group">
+                        <div class="line-msg-bubble">
+                          SSG005
+                        </div>
+                        <span class="line-msg-time">09:44</span>
+                      </div>
+                    </div>
+                    
+                    <!-- Prepopulated Bot Answer -->
+                    <div class="line-msg-row bot">
+                      <div class="line-msg-avatar"><i class='bx bx-leaf'></i></div>
+                      <div class="line-msg-bubble-group">
+                        <div class="line-msg-bubble">
+                          สวัสดีคุณ <strong>นายพัชศร นิ่มนาง</strong> (วิศวกรฝ่ายผลิต)<br><br>
+                          ยอดวันลาคงเหลือของคุณ:<br>
+                          - ลาป่วย: 29 วัน (ลาก่อนหน้านี้ 1 วัน)<br>
+                          - ลากิจ: 6 วัน<br>
+                          - ลาพักร้อน: 6 วัน<br>
+                          - ลาคลอด: 98 วัน<br>
+                          - ลาบวช: 120 วัน
+                        </div>
+                        <span class="line-msg-time">09:44</span>
+                      </div>
+                    </div>
+
+                    <!-- Flex Message Card for Leave Request -->
+                    <div class="line-msg-row bot" id="flex-leave-request-demo">
+                      <div class="line-msg-avatar"><i class='bx bx-leaf'></i></div>
+                      <div class="line-msg-bubble-group">
+                        
+                        <div class="line-flex-card">
+                          <div class="flex-card-header">
+                            <i class='bx bx-envelope'></i> คำขออนุมัติลางานออนไลน์
+                          </div>
+                          
+                          <div class="flex-card-body">
+                            <div class="flex-row">
+                              <span class="flex-label">รหัสพนักงาน</span>
+                              <span class="flex-val highlight">SSG005</span>
+                            </div>
+                            <div class="flex-row">
+                              <span class="flex-label">ชื่อพนักงาน</span>
+                              <span class="flex-val font-semibold">นายพัชศร นิ่มนาง</span>
+                            </div>
+                            <div class="flex-row">
+                              <span class="flex-label">ประเภทการลา</span>
+                              <span class="flex-val text-sick">ลาป่วย (Sick Leave)</span>
+                            </div>
+                            <div class="flex-row">
+                              <span class="flex-label">ระยะเวลา</span>
+                              <span class="flex-val">20 มิ.ย. 2026 (เต็มวัน)</span>
+                            </div>
+                            <div class="flex-row">
+                              <span class="flex-label">จำนวน</span>
+                              <span class="flex-val">1.0 วัน</span>
+                            </div>
+                            <div class="flex-row">
+                              <span class="flex-label">เหตุผล</span>
+                              <span class="flex-val italic">ไข้หวัดใหญ่ ปวดศีรษะ ตัวร้อน</span>
+                            </div>
+                          </div>
+                          
+                          <div class="flex-card-actions" id="action-buttons-LV-20260620-001">
+                            <span class="action-status-badge approved"><i class='bx bx-check-circle'></i> อนุมัติแล้วโดย HR นภาลักษณ์</span>
+                          </div>
+                        </div>
+                        
+                        <span class="line-msg-time">09:45</span>
+                      </div>
+                    </div>
+
+                  </div>
+
+                  <!-- LINE App Input Bar -->
+                  <div class="line-app-input">
+                    <i class='bx bx-plus-circle'></i>
+                    <i class='bx bx-camera'></i>
+                    <i class='bx bx-image'></i>
+                    <div class="line-input-field-wrapper">
+                      <input type="text" placeholder="พิมพ์ข้อความ..." id="line-chat-input">
+                      <i class='bx bx-smile'></i>
+                    </div>
+                    <button id="line-send-btn" class="line-send-btn"><i class='bx bxs-paper-plane'></i></button>
+                  </div>
+
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- Tab 4: Admin Settings -->
+        <section id="admin-settings-tab" class="tab-panel">
+          <div class="settings-grid">
+            
+            <!-- Left Panel: General Settings -->
+            <div class="settings-col flex-1">
+              <div class="dashboard-card">
+                <div class="card-header">
+                  <h3>ข้อมูลตั้งค่าทั่วไปของบริษัท</h3>
+                  <p class="card-subtitle">ใช้แสดงเป็นหัวกระดาษและระบุในใบอนุมัติการลา PDF</p>
+                </div>
+                <div class="card-body">
+                  <form id="settings-general-form">
+                    <div class="form-group">
+                      <label><i class='bx bx-building'></i> ชื่อบริษัท (ไทย)</label>
+                      <input type="text" class="form-control" id="cfg-company-name" value="บริษัท ชิแชม สแตนลี่ กรุ๊ป จำกัด" required>
+                    </div>
+                    <div class="form-group">
+                      <label><i class='bx bx-map-pin'></i> ที่ตั้งบริษัท</label>
+                      <textarea class="form-control textarea" id="cfg-company-address" rows="2" required>เลขที่ 71/8 หมู่ที่ 4 ตำบลมาบไผ่ อำเภอบ้านบึง จังหวัดชลบุรี 20170</textarea>
+                    </div>
+                    <div class="form-row">
+                      <div class="form-group flex-1">
+                        <label><i class='bx bx-credit-card-front'></i> เลขประจำตัวผู้เสียภาษี</label>
+                        <input type="text" class="form-control" id="cfg-company-taxid" value="0205556012065" required>
+                      </div>
+                      <div class="form-group flex-1">
+                        <label><i class='bx bx-phone-call'></i> เบอร์โทรศัพท์ติดต่อ</label>
+                        <input type="text" class="form-control" id="cfg-company-phones" value="038190427, 0840846931, 0847527790" required>
+                      </div>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary mt-12">
+                      <i class='bx bx-save'></i> บันทึกข้อมูลบริษัท
+                    </button>
+                  </form>
+                </div>
+              </div>
+
+              <!-- Google Drive Setup -->
+              <div class="dashboard-card mt-24">
+                <div class="card-header">
+                  <h3>การบันทึก PDF ลง Google Drive</h3>
+                  <p class="card-subtitle">ระบุ Credentials เพื่อบันทึกไฟล์เข้าโฟลเดอร์ Google Drive โดยตรง</p>
+                </div>
+                <div class="card-body">
+                  <form id="settings-gdrive-form">
+                    <div class="form-group">
+                      <label><i class='bx bx-folder'></i> Google Drive Folder ID</label>
+                      <input type="text" class="form-control" id="cfg-gdrive-folder" value="1nHWVRaEmpCqTt5PzCwgPYIKJCVlk_Uye" required>
+                      <span class="help-text">ลิงก์โฟลเดอร์ที่แชร์ไว้: <a href="https://drive.google.com/drive/folders/1nHWVRaEmpCqTt5PzCwgPYIKJCVlk_Uye?usp=sharing" target="_blank">เปิดดู Google Drive <i class='bx bx-link-external'></i></a></span>
+                    </div>
+                    <div class="form-group">
+                      <label><i class='bx bx-envelope'></i> Google Service Account Email (Client Email)</label>
+                      <input type="email" class="form-control" id="cfg-gdrive-email" placeholder="example@project-id.iam.gserviceaccount.com">
+                    </div>
+                    <div class="form-group">
+                      <label><i class='bx bx-key'></i> Private Key (PEM format)</label>
+                      <textarea class="form-control textarea" id="cfg-gdrive-key" rows="4" placeholder="-----BEGIN PRIVATE KEY-----\nMIIEvgIBADANBgkqhkiG9w0BAQEFAASCBKgwggSkAgEAAoIBAQC..."></textarea>
+                      <span class="help-text">คำแนะนำ: คัดลอกเนื้อหาในไฟล์ Private Key JSON ทั้งหมดที่ได้จาก Google Cloud Console</span>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary mt-12">
+                      <i class='bx bx-save'></i> บันทึกการเชื่อมต่อ Google Drive
+                    </button>
+                  </form>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Panel: LINE Integration -->
+            <div class="settings-col flex-1">
+              <div class="dashboard-card">
+                <div class="card-header">
+                  <h3>การเชื่อมต่อกับ LINE Messaging API</h3>
+                  <p class="card-subtitle">ตั้งค่าเชื่อมต่อกับ LINE Official Account (บอท) จริง</p>
+                </div>
+                <div class="card-body">
+                  <form id="settings-line-form">
+                    <div class="form-group">
+                      <label><i class='bx bxl-line'></i> Channel Access Token</label>
+                      <textarea class="form-control textarea" id="cfg-line-token" rows="3" placeholder="ระบุ Long-lived Channel Access Token..."></textarea>
+                    </div>
+                    <div class="form-group">
+                      <label><i class='bx bx-shield-quarter'></i> Channel Secret</label>
+                      <input type="password" class="form-control" id="cfg-line-secret" placeholder="ระบุ Channel Secret...">
+                    </div>
+                    
+                    <div class="form-group">
+                      <label><i class='bx bx-link'></i> Webhook URL สำหรับตั้งค่าใน LINE Console</label>
+                      <div class="copy-url-group">
+                        <input type="text" class="form-control" id="webhook-url-display" readonly value="https://la-na.pages.dev/api/webhook">
+                        <button type="button" class="btn btn-outline" id="btn-copy-webhook"><i class='bx bx-copy'></i></button>
+                      </div>
+                      <span class="help-text">นำ URL นี้ไปกรอกในส่วน Webhook URL บนหน้า LINE Developers Console และกดเปิดใช้งาน Webhook</span>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary mt-12">
+                      <i class='bx bx-save'></i> บันทึกการตั้งค่า LINE
+                    </button>
+                  </form>
+                </div>
+              </div>
+              
+              <div class="dashboard-card mt-24">
+                <div class="card-header">
+                  <h3>ขั้นตอนการติดตั้งสิทธิ์ Google Drive</h3>
+                  <p class="card-subtitle">วิธีแชร์สิทธิ์เพื่อให้ระบบสามารถอัปโหลด PDF ไปยังโฟลเดอร์ของคุณได้</p>
+                </div>
+                <div class="card-body">
+                  <ol class="setup-steps">
+                    <li>สร้างโฟลเดอร์สำหรับเก็บใบลาใน Google Drive ของคุณ (ลิงก์ของคุณ: <code>1nHWVRaEmpCq...</code>)</li>
+                    <li>ที่ Google Cloud Console ให้สร้าง <strong>Service Account</strong> และดาวน์โหลดไฟล์คีย์แบบ JSON</li>
+                    <li>คัดลอก <code>client_email</code> และ <code>private_key</code> มากรอกในหัวข้อ **"การบันทึก PDF ลง Google Drive"**</li>
+                    <li><strong>สำคัญมาก:</strong> กดแชร์โฟลเดอร์ Google Drive ของคุณให้สิทธิ์แก้ไข (Editor) ไปยังอีเมลของ Service Account (อีเมล client_email ดังกล่าว) เพื่ออนุญาตให้บอทอัปโหลดไฟล์ได้</li>
+                  </ol>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+  </div>
+
+  <!-- Dynamic Notification Alert -->
+  <div class="toast-notification" id="toast">
+    <div class="toast-content">
+      <i class='bx bx-bell toast-icon'></i>
+      <div class="toast-details">
+        <span class="toast-title" id="toast-title">การแจ้งเตือน</span>
+        <span class="toast-desc" id="toast-desc">ข้อความสั้นๆ อธิบายสิ่งที่เกิดขึ้น...</span>
+      </div>
+    </div>
+  </div>
+  
+  <script src="js/app.js"></script>
+</body>
+</html>

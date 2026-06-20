@@ -1,0 +1,13 @@
+{
+  "name": "la-na-leave-system",
+  "version": "1.0.0",
+  "description": "Lana Online Leave Management System - Cloudflare Pages",
+  "main": "index.js",
+  "scripts": {
+    "dev": "wrangler pages dev public --kv=LANA_DB",
+    "deploy": "wrangler pages deploy public"
+  },
+  "devDependencies": {
+    "wrangler": "^3.0.0"
+  }
+}
